@@ -31,4 +31,18 @@ import {
 
   //fungsi untuk menambahkan film atau drama baru 
   export async function tambahFilm(data) {
+    // ambil nilai dari form
+  const Judul = document.getElementById('judul').value
+  const Sinopsis = document.getElementById('sinopsis').value
+  const Aktor = document.getElementById('aktor').value
+
+  // tambahkan data ke firestore
+  await addDoc(filmCollection, {
+    judul: judul,
+    sinopsis: sinopsis,
+    aktor: aktor 
+  })
+
+  // alihkan ke halaman daftar film
+  window.location.href = 'daftar.html'
   }
