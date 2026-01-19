@@ -20,3 +20,9 @@ import {
   messagingSenderId: "1023394217783",
   appId: "1:1023394217783:web:2e5a5d0957d8ec35b5a4b2"
 };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app)
+  const siswaCollection = collection(db, "film")
+  
+  
