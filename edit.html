@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ubah Data film</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+    <div class="container">
+    <h1>ubah data film</h1>
+    
+    <form id="formUbah">
+    <label for=>judul</label>
+    <input type="text" id="judul"/>
+   
+    <label for=>sinopsis</label>
+    <input type="text" id="sinopsis"/>
+    
+
+    <label for="aktor">aktor</label>
+    <input type="text" id="aktor" />
+
+    
+    <button id="tombol">Simpan</button>
+   </form>
+    
+    <a href="daftar.html">daftar film</a>
+     </div>
+       <script type="module">
+    import { ambilDataFilm, ubahDataFilm } from './main.js'
+    
+    // mengambil id dari URL
+    const urParams = new URLSearchParams(window.location.search)
+    const idfilm = urParams.get('id')
+    
+    // mengisi form dengan data film yang diambil dari Firestrore
+    const film  = await ambilDataFilm(idfilm)
+    
+    document.getElementById('judul').value = film.judul
+    document.getElementById('sinopsis').value = film.sinopsis
+    document.getElementById('aktor').value = film.aktor
+    
+    const formUbah = document.getElementById('formUbah')
+    formUbah.addEventListener('submit',function (e) {
+      // mencegah reload halaman
+      e.preventDefault()
+      
+    const judul = document.getElementById('judul').value
+    const sinopsis = document.getElementById('sinopsis').value
+    const aktor = document.getElementById('aktor').value
+    
+    // eksekusi fungsi ubah data film
+    ubahDataFilm(idfilm,judul, sinopsis, aktor)
+    
+    })
+    </script>
+</body>
+</html>

@@ -107,3 +107,33 @@ import {
   // alihkan ke halaman daftar film
   window.location.href = 'daftar.html'
   }
+  
+  export async function hapusfilm(id) {
+      if (!confirm("yakin ingin menghapus data ini?")) return 
+      //menghapus dokumen film berdasarkan id
+      await deleteDoc(doc(db, "film", id))
+      
+      // refresh data film 
+      await daftarFilm()
+  }
+  
+ //fungsi untuk mengambil data film berdasarkan id
+//agar data ditampilkan di form ubah
+export async function ambilDataFilm(id) {
+    const docRef = doc(db,"film", id)
+    const docSnap = await getDoc(docRef)
+    
+    return await docSnap.data()
+}
+
+//fungsi untuk mengubah data siswa
+export async function ubahDataFilm(id, judul, sinopsis, aktor) {
+  await updateDoc(doc(db, "film", id), {
+      judul: judul, 
+      sinopsis: sinopsis, 
+      aktor: aktor
+  })
+  
+  //alihkan kehalaman daftar film dan drama
+  window.location.href ='daftar.html'
+}
