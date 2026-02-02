@@ -1,68 +1,106 @@
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f4f4;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
   padding: 20px;
+  color: #0f172a;
 }
 
+/* Card utama */
 .container {
-  max-width: 700px;
-  background: white;
-  padding: 20px;
+  max-width: 720px;
+  background: #ffffff;
+  padding: 25px;
   margin: auto;
-  border-radius: 6px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 14px;
+  box-shadow: 0 15px 30px rgba(59, 130, 246, 0.25);
 }
 
+/* Judul */
 h1 {
   text-align: center;
+  margin-bottom: 20px;
+  color: #1d4ed8;
+  letter-spacing: 1px;
 }
 
-input, select, button, textarea{
+/* Input */
+input,
+select,
+textarea {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   margin-top: 8px;
   margin-bottom: 15px;
-  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 6px #2563eb;
+}
+
+/* Tombol utama */
 button {
+  width: 100%;
+  padding: 12px;
   cursor: pointer;
   border: none;
-  background: #007bff;
-  color: white;
-  border-radius: 4px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #fff;
+  font-weight: bold;
+  transition: 0.3s;
 }
 
-button.delete {
-  background: #dc3545;
+button:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
 }
 
+/* Tombol edit */
 button.edit {
-  background: #ffc107;
-  color: black;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
 }
 
+/* Tombol hapus */
+button.delete {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+}
+
+/* Tabel */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 15px;
+  margin-top: 20px;
 }
 
-th, td {
+th,
+td {
   padding: 12px;
-  border: 1px solid #ddd;
+  text-align: left;
 }
 
-a.button {
-  display: inline-block;
-  padding: 10px 15px;
-  background: #007bff;
-  color: white;
-  border-radius: 4px;
-  text-decoration: none;
-  margin-bottom: 15px;
+th {
+  background: #dbeafe;
+  color: #1e40af;
 }
 
-a.button.secondary {
-  background: #6c757d;
+tr:nth-child(even) {
+  background: #eff6ff;
 }
+
+tr:hover {
+  background: #bfdbfe;
+}
+
+.poster {
+  width: 400px;
+  height: auto;
+}
+
